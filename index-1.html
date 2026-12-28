@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petal &amp; Port | Tech desk accessories</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f4f1f7;--card:#fff;--ink:#35283f;--soft:#6d5f79;--accent:#755286;--on:#fff;--blush:#efd5da;--sage:#d5e1d3;--line:#ddd4e3}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Nunito Sans',sans-serif}
+h1,h2,h3{font-family:'Cormorant Garamond',serif;line-height:1.15;margin:0 0 8px}
+h1{font-size:2.6rem}h2{font-size:1.9rem;margin-top:36px}h3{font-size:1.3rem}
+main,header,footer{max-width:1000px;margin:auto;padding:16px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.brand{display:flex;gap:10px;align-items:center;margin-right:auto;font:700 1.6rem 'Cormorant Garamond',serif}
+button,input,select{font:inherit;border-radius:24px;border:1px solid var(--line);padding:8px 16px;background:var(--card);color:var(--ink)}
+input,select{min-width:0;max-width:100%}
+button{cursor:pointer}button.main,button.on{background:var(--accent);color:var(--on);border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hero{background:var(--blush);border-radius:120px 120px 16px 16px;text-align:center;padding:44px 20px}
+.sale{background:var(--sage);border-radius:16px;padding:14px;text-align:center;margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.card button{margin-top:auto}
+.art{background:var(--blush);border-radius:80px 80px 10px 10px;height:130px;display:grid;place-items:center}
+.art svg{width:90px;height:90px;fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.track{height:12px;background:var(--line);border-radius:9px;overflow:hidden}.track i{display:block;height:100%;background:var(--accent)}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;width:min(520px,94vw)}
+dialog::backdrop{background:#0007}
+.box{background:var(--sage);border-radius:12px;padding:10px;margin:10px 0}
+small,.soft{color:var(--soft)}.hide{display:none}
+.bar{display:grid;grid-template-columns:110px 1fr 55px;gap:8px;align-items:center;margin:8px 0}
+label{display:flex;flex-direction:column;gap:4px}
+footer{text-align:center}
+@media(max-width:500px){.brand{width:100%}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">
+  <svg width="42" height="42" viewBox="0 0 48 48" role="img" aria-label="Petal and Port logo"><path d="M24 3C36 14 36 26 24 34C12 26 12 14 24 3Z" fill="var(--accent)"/><rect x="12" y="36" width="24" height="9" rx="4.5" fill="none" stroke="var(--accent)" stroke-width="3"/></svg>
+  Petal &amp; Port
+ </div>
+ <button id="tabStore" class="on" onclick="page('store')">Store</button>
+ <button id="tabMarket" onclick="page('market')">Marketer</button>
+ <button onclick="cartBox.showModal()">Cart (<span id="count">0</span>)</button>
+</header>
+
+<main id="store">
+ <section class="hero"><h1>Soft on the desk, serious about work</h1><p>Tech desk accessories for students and young professionals.</p></section>
+ <div class="sale" aria-live="off"><strong id="saleText"></strong></div>
+ <h2 id="featTitle">Featured for you</h2><div class="grid" id="featured"></div>
+ <h2>All products</h2><div class="grid" id="products"></div>
+ <h2>Join the Petal list</h2>
+ <p class="soft">Get a welcome coupon when you sign up.</p>
+ <div class="row" style="justify-content:flex-start"><input id="email" type="email" placeholder="you@example.com" aria-label="Email"><button class="main" onclick="signUp()">Sign up</button></div>
+ <p id="signMsg" role="status"></p>
+</main>
+
+<main id="market" class="hide">
+ <h2>Customer personas</h2><p class="soft">Pick one to change the store's featured products.</p><div class="grid" id="personas"></div>
+ <h2>Promotion planner</h2><p class="soft">ATL is mass media. BTL is targeted, direct promotion.</p><div class="grid" id="tools"></div>
+ <h2>Market share calculator</h2><div class="grid" id="shareInputs"></div><p id="shareText" role="status"></p><div id="chart"></div>
+ <h2>Cross-promotion partners</h2><div class="grid" id="partners"></div>
+</main>
+<footer><small>Demo store for a university assignment. No real orders or payments.</small></footer>
+
+<dialog id="cartBox">
+ <div class="row"><h3>Your cart</h3><button onclick="cartBox.close()">Close</button></div>
+ <div id="items"></div>
+ <div id="upsell"></div><div id="cross"></div>
+ <p id="shipText"></p><div class="track"><i id="shipBar"></i></div>
+ <div class="row" style="margin-top:12px"><input id="coupon" placeholder="Coupon code" aria-label="Coupon code"><button onclick="applyCoupon()">Apply</button></div>
+ <p id="couponMsg" role="status"></p>
+ <p><span id="pts"></span><br><label style="flex-direction:row"><input type="checkbox" id="redeem" onchange="render()"> Use my points (1 point = Rs 1)</label></p>
+ <div id="totals"></div>
+ <button class="main" onclick="checkout()">Place order</button>
+ <p id="orderMsg" role="status"></p>
+</dialog>
+
+<script>
+const $=id=>document.getElementById(id);
+// id, name, price, sale price, related ids, drawing
+const P=[
+[1,'Cloud wrist rest',1400,0,[2,3],'<rect x="10" y="38" width="70" height="20" rx="10"/><path d="M20 48h50"/>'],
+[2,'Blossom mouse pad',900,0,[1,4],'<rect x="12" y="18" width="66" height="54" rx="12"/><circle cx="45" cy="45" r="7"/><path d="M45 28v8M45 54v8M28 45h8M54 45h8"/>'],
+[3,'Silent wireless mouse',2200,1760,[2,1],'<rect x="28" y="12" width="34" height="66" rx="17"/><path d="M45 12v24M28 36h34"/>'],
+[4,'Leather desk mat',3200,0,[1,3],'<rect x="6" y="24" width="78" height="44" rx="6"/><rect x="14" y="32" width="62" height="28" rx="3"/>'],
+[5,'Arch laptop stand',3800,3040,[6,8],'<path d="M16 72V48a29 29 0 0 1 58 0v24M8 26h74"/>'],
+[6,'Slim wireless keyboard',4500,0,[3,4],'<rect x="6" y="28" width="78" height="36" rx="8"/><path d="M16 39h58M16 48h58M28 56h34"/>'],
+[7,'Cable petals, set of 5',600,0,[8,4],'<circle cx="45" cy="45" r="10"/><path d="M45 35c-18-30 18-30 0 0M55 45c30-18 30 18 0 0M45 55c18 30-18 30 0 0M35 45c-30 18-30-18 0 0"/>'],
+[8,'Halo desk lamp',2900,0,[5,7],'<circle cx="55" cy="28" r="17"/><path d="M55 45c0 18-22 8-22 29M18 76h32"/>']
+].map(a=>({id:a[0],name:a[1],price:a[2],sale:a[3],rel:a[4],art:a[5]}));
+const UP={2:4,1:4,3:6}; // upgrade from -> to
+
+const saleEnd=new Date();saleEnd.setHours(24,0,0,0);
+const saleOn=()=>Date.now()<saleEnd;
+const price=p=>p.sale&&saleOn()?p.sale:p.price;
+const find=id=>P.find(p=>p.id===id);
+const rs=n=>'Rs '+n.toLocaleString('en-PK');
+let cart={},coupon=false,points=0,feat=[1,4,8];
+
+function card(p){
+ const s=p.sale&&saleOn();
+ return `<article class="card"><div class="art"><svg viewBox="0 0 90 90" aria-hidden="true">${p.art}</svg></div><h3>${p.name}</h3><div>${s?`<s class="soft">${rs(p.price)}</s> <b>${rs(p.sale)}</b> <small>20% off</small>`:`<b>${rs(p.price)}</b>`}</div><button class="main" onclick="add(${p.id})">Add to cart</button></article>`;
+}
+function shop(){$('products').innerHTML=P.map(card).join('');$('featured').innerHTML=feat.map(id=>card(find(id))).join('')}
+function add(id){cart[id]=(cart[id]||0)+1;$('orderMsg').textContent='';render()}
+function change(id,d){cart[id]+=d;if(cart[id]<1)delete cart[id];render()}
+function upgrade(a,b){change(a,-1);add(b)}
+
+function sums(){
+ const sub=Object.entries(cart).reduce((t,[id,q])=>t+price(find(+id))*q,0);
+ const off=coupon?Math.round(sub*.1):0;
+ const after=sub-off;
+ const used=$('redeem').checked?Math.min(points,after):0;
+ const ship=sub===0||sub>=5000?0:250;
+ return {sub,off,used,ship,total:after-used+ship,earn:Math.floor((after-used)/100)*5};
+}
+function render(){
+ const ids=Object.keys(cart).map(Number),t=sums();
+ $('count').textContent=Object.values(cart).reduce((a,b)=>a+b,0);
+ $('items').innerHTML=ids.map(id=>{const p=find(id);return `<div class="row"><span>${p.name}<br><small>${rs(price(p))} × ${cart[id]}</small></span><span><button aria-label="Remove one" onclick="change(${id},-1)">−</button> <button aria-label="Add one" onclick="change(${id},1)">+</button></span></div>`}).join('')||'<p>Your cart is empty. Add something from the store.</p>';
+ const u=ids.find(i=>UP[i]&&!cart[UP[i]]);
+ $('upsell').innerHTML=u?`<div class="box"><b>Upgrade offer:</b> swap ${find(u).name} for ${find(UP[u]).name} for ${rs(price(find(UP[u]))-price(find(u)))} more. <button onclick="upgrade(${u},${UP[u]})">Upgrade</button></div>`:'';
+ const rel=[...new Set(ids.flatMap(i=>find(i).rel))].filter(i=>!cart[i]).slice(0,2);
+ $('cross').innerHTML=rel.length?'<h3>Goes well with</h3>'+rel.map(i=>`<div class="row"><span>${find(i).name}, ${rs(price(find(i)))}</span><button onclick="add(${i})">Add</button></div>`).join(''):'';
+ $('shipText').textContent=t.sub>=5000?'You have free shipping.':`Add ${rs(5000-t.sub)} more for free shipping.`;
+ $('shipBar').style.width=Math.min(100,t.sub/50)+'%';
+ $('pts').textContent=`Loyalty points: ${points}. This order earns ${t.earn}.`;
+ $('totals').innerHTML=[['Subtotal',t.sub],['Coupon',-t.off],['Points used',-t.used],['Shipping',t.ship],['Total',t.total]].map(([n,v])=>`<div class="row"><span>${n}</span><b>${rs(v)}</b></div>`).join('');
+}
+function applyCoupon(){
+ coupon=$('coupon').value.trim().toUpperCase()==='BLOOM10';
+ $('couponMsg').textContent=coupon?'BLOOM10 applied: 10% off.':'That code is not valid. Try BLOOM10.';render();
+}
+function checkout(){
+ if(!Object.keys(cart).length){$('orderMsg').textContent='Add a product first.';return}
+ const t=sums();points=points-t.used+t.earn;
+ cart={};coupon=false;$('coupon').value='';$('couponMsg').textContent='';$('redeem').checked=false;render();
+ $('orderMsg').textContent=`Demo order placed for ${rs(t.total)}. You earned ${t.earn} points.`;
+}
+function signUp(){
+ const ok=$('email').value&&$('email').checkValidity();
+ $('signMsg').textContent=ok?'You are on the list. Use code BLOOM10 for 10% off.':'Enter a valid email address, like name@example.com.';
+}
+
+let wasOn=saleOn();
+function tick(){
+ const s=Math.max(0,Math.floor((saleEnd-Date.now())/1000)),f=n=>String(n).padStart(2,'0');
+ $('saleText').textContent=s?`Flash sale: 20% off mouse and laptop stand. Ends in ${f(s/3600|0)}:${f(s/60%60|0)}:${f(s%60)}`:'The flash sale has ended.';
+ if(wasOn&&!saleOn()){wasOn=false;shop();render()}
+}
+function page(n){
+ $('store').classList.toggle('hide',n!=='store');$('market').classList.toggle('hide',n!=='market');
+ $('tabStore').classList.toggle('on',n==='store');$('tabMarket').classList.toggle('on',n==='market');scrollTo(0,0);
+}
+
+const personas=[
+['Geographic','Hamza, Karachi','Lives in a hot, humid city and works in a small shared room.',[5,7,2]],
+['Demographic','Ayesha, 20','University student with a limited budget.',[2,7,1]],
+['Psychographic','Mehwish, 24','Designer who values a calm, beautiful workspace.',[4,8,1]],
+['Behavioural','Bilal, repeat buyer','Buys during sales and upgrades his setup often.',[3,5,6]]];
+$('personas').innerHTML=personas.map((p,i)=>`<article class="card"><small>${p[0]}</small><h3>${p[1]}</h3><p>${p[2]}</p><button onclick="pick(${i})">Show in store</button></article>`).join('');
+function pick(i){feat=personas[i][3];$('featTitle').textContent='Featured for '+personas[i][1];shop();page('store');$('featTitle').scrollIntoView()}
+
+const tools=[
+['Advertising','ATL','Short social and campus radio ads'],
+['Sales promotion','BTL','Flash sales and coupons'],
+['Personal selling','BTL','Stall at university events'],
+['Public relations','BTL','Study-desk donation drive'],
+['Direct marketing','BTL','Email list offers'],
+['Digital marketing','BTL','Targeted Instagram posts']];
+$('tools').innerHTML=tools.map(t=>`<div class="card"><h3>${t[0]}</h3><label>Type<select><option ${t[1]==='ATL'?'selected':''}>Above-the-line</option><option ${t[1]==='BTL'?'selected':''}>Below-the-line</option></select></label><label>Plan<input value="${t[2]}"></label></div>`).join('');
+
+const sales=[['Petal & Port',200000],['Competitor A',350000],['Competitor B',300000],['Competitor C',150000]];
+$('shareInputs').innerHTML=sales.map((s,i)=>`<label>${s[0]} sales (Rs)<input type="number" min="0" value="${s[1]}" oninput="sales[${i}][1]=Math.max(0,+this.value||0);share()"></label>`).join('');
+function share(){
+ const total=sales.reduce((a,s)=>a+s[1],0),pc=v=>total?(v/total*100).toFixed(1):'0.0';
+ $('shareText').innerHTML=`<b>Our market share: ${pc(sales[0][1])}%</b> (our sales ÷ total market sales × 100)`;
+ $('chart').innerHTML=sales.map(s=>`<div class="bar"><small>${s[0]}</small><div class="track"><i style="width:${pc(s[1])}%"></i></div><small>${pc(s[1])}%</small></div>`).join('');
+}
+
+$('partners').innerHTML=[
+['Fernleaf Tea','Study-break tea','A free tea sample in every order; they share our coupon.'],
+['Quillmoor Paper','Notebooks and planners','Joint "exam desk" bundle post and giveaway.'],
+['Lantern Study Café','Co-working café','Our lamps and stands on their tables, with a QR code.']
+].map(p=>`<article class="card"><h3>${p[0]}</h3><small>${p[1]}</small><p>${p[2]}</p></article>`).join('');
+
+shop();render();share();tick();setInterval(tick,1000);
+</script>
+</body>
+</html>
